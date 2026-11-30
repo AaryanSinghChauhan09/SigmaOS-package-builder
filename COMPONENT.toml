@@ -1,0 +1,9 @@
+[component]
+name = "package-builder"
+description = "Package building and bundling"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "development"
+provides = ["package-recipes", "build-envs", "package-formats"]
+depends = []
+entrypoint = "sigmaos-package-builder"
