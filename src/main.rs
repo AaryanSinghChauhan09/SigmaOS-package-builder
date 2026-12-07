@@ -106,7 +106,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 process::exit(1);
             }
             let success = args.get(3).map(|s| s == "true").unwrap_or(true);
-            let output = args.get(4).map(|s| PathBuf::from(s));
+            let output = args.get(4).map(PathBuf::from);
             builder.record_build(BuildEntry {
                 id: format!("build-{}", Utc::now().timestamp()),
                 recipe_id: args[2].clone(),
