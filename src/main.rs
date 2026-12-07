@@ -1,5 +1,5 @@
-use sigmaos_package_builder::{BuildEnv, BuildEntry, PackageBuilder, PackageFormat, Recipe};
 use chrono::Utc;
+use sigmaos_package_builder::{BuildEntry, BuildEnv, PackageBuilder, PackageFormat, Recipe};
 use std::path::PathBuf;
 use std::process;
 
@@ -32,7 +32,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args[1].as_str() {
         "add-recipe" => {
-            if args.len() < 9 { eprintln!("Usage: {} add-recipe <id> <name> <version> <format> <source> <script> <output> <env>", args[0]); process::exit(1); }
+            if args.len() < 9 {
+                eprintln!("Usage: {} add-recipe <id> <name> <version> <format> <source> <script> <output> <env>", args[0]);
+                process::exit(1);
+            }
             let recipe = Recipe {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -48,7 +51,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Recipe added");
         }
         "remove-recipe" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-recipe <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-recipe <id>", args[0]);
+                process::exit(1);
+            }
             builder.remove_recipe(&args[2])?;
             builder.save()?;
             println!("Recipe removed");
@@ -59,7 +65,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         "add-env" => {
-            if args.len() < 6 { eprintln!("Usage: {} add-env <id> <name> <base> <path>", args[0]); process::exit(1); }
+            if args.len() < 6 {
+                eprintln!("Usage: {} add-env <id> <name> <base> <path>", args[0]);
+                process::exit(1);
+            }
             let env = BuildEnv {
                 id: args[2].clone(),
                 name: args[3].clone(),
@@ -72,18 +81,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Build environment added");
         }
         "remove-env" => {
-            if args.len() < 3 { eprintln!("Usage: {} remove-env <id>", args[0]); process::exit(1); }
+            if args.len() < 3 {
+                eprintln!("Usage: {} remove-env <id>", args[0]);
+                process::exit(1);
+            }
             builder.build_envs.remove(&args[2]);
             builder.save()?;
             println!("Build environment removed");
         }
         "list-envs" => {
             for e in builder.build_envs.values() {
-                println!("{} {} - {} - enabled: {}", e.id, e.name, e.base_image, e.enabled);
+                println!(
+                    "{} {} - {} - enabled: {}",
+                    e.id, e.name, e.base_image, e.enabled
+                );
             }
         }
         "record-build" => {
-            if args.len() < 4 { eprintln!("Usage: {} record-build <recipe> [success] [output]", args[0]); process::exit(1); }
+            if args.len() < 4 {
+                eprintln!(
+                    "Usage: {} record-build <recipe> [success] [output]",
+                    args[0]
+                );
+                process::exit(1);
+            }
             let success = args.get(3).map(|s| s == "true").unwrap_or(true);
             let output = args.get(4).map(|s| PathBuf::from(s));
             builder.record_build(BuildEntry {

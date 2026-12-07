@@ -114,13 +114,22 @@ impl PackageBuilder {
             }
             let content = fs::read_to_string(&state_path)?;
             if let Ok(p) = serde_json::from_str::<Persist>(&content) {
-                for r in p.recipes { recipes.insert(r.id.clone(), r); }
-                for e in p.build_envs { build_envs.insert(e.id.clone(), e); }
+                for r in p.recipes {
+                    recipes.insert(r.id.clone(), r);
+                }
+                for e in p.build_envs {
+                    build_envs.insert(e.id.clone(), e);
+                }
                 history = p.history;
             }
         }
 
-        Ok(Self { recipes, build_envs, history, state_path })
+        Ok(Self {
+            recipes,
+            build_envs,
+            history,
+            state_path,
+        })
     }
 
     pub fn save(&self) -> Result<(), PackageError> {
@@ -130,8 +139,14 @@ impl PackageBuilder {
             build_envs: Vec<&'a BuildEnv>,
             history: &'a [BuildEntry],
         }
-        if let Some(parent) = self.state_path.parent() { fs::create_dir_all(parent)?; }
-        let p = Persist { recipes: self.recipes.values().collect(), build_envs: self.build_envs.values().collect(), history: &self.history };
+        if let Some(parent) = self.state_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let p = Persist {
+            recipes: self.recipes.values().collect(),
+            build_envs: self.build_envs.values().collect(),
+            history: &self.history,
+        };
         fs::write(&self.state_path, serde_json::to_string_pretty(&p)?)?;
         Ok(())
     }
@@ -141,7 +156,9 @@ impl PackageBuilder {
     }
 
     pub fn remove_recipe(&mut self, id: &str) -> Result<(), PackageError> {
-        self.recipes.remove(id).ok_or_else(|| PackageError::RecipeNotFound(id.to_string()))?;
+        self.recipes
+            .remove(id)
+            .ok_or_else(|| PackageError::RecipeNotFound(id.to_string()))?;
         Ok(())
     }
 
@@ -158,7 +175,10 @@ impl PackageBuilder {
     }
 
     pub fn recipes_by_format(&self, format: &PackageFormat) -> Vec<&Recipe> {
-        self.recipes.values().filter(|r| &r.format == format).collect()
+        self.recipes
+            .values()
+            .filter(|r| &r.format == format)
+            .collect()
     }
 }
 
