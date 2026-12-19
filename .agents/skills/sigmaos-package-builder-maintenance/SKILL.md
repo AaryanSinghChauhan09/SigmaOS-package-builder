@@ -1,6 +1,6 @@
 ---
 name: sigmaos-package-builder-maintenance
-description: Maintain SigmaOS-package-builder (system): Package building and bundling
+description: "Maintain SigmaOS-package-builder (system): Package building and bundling"
 ---
 
 # SigmaOS-package-builder Maintenance & Parity Skill
