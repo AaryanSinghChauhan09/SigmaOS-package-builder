@@ -1,12 +1,13 @@
 # Changelog
 
-All notable changes to `SigmaOS-package-builder` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: Package building and bundling
+- Add CONTRIBUTING.md (2026-12-02, `5366b0e`)
+- implement package-builder (2026-11-30, `697a06f`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `d50e814`)
+- clippy redundant_closure fix (2026-12-07, `680d015`)
