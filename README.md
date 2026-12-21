@@ -26,6 +26,6 @@ sigmaos-package-builder path
 
 ## See Also
 
-- [SigmaOS-pkg-mgr](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-mgr)
+- [SigmaOS-pkg-mgr](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core)
 - [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman)
 - [SigmaOS-apt](https://github.com/AaryanSinghChauhan09/SigmaOS-apt)
