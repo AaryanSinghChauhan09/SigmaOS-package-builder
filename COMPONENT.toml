@@ -8,5 +8,9 @@ provides = ["package-recipes", "build-envs", "package-formats"]
 depends = []
 entrypoint = "sigmaos-package-builder"
 
+[contract]
+provides = ["sigmaos-package-builder"]
+depends_on = []
+
 [maturity]
 status = "implemented"

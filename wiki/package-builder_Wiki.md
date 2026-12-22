@@ -6,7 +6,7 @@ Package building and bundling
 
 SigmaOS-package-builder is a SigmaOS component. **Category:** development
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-package-builder`
 
 **Depends on:** (none)
 
