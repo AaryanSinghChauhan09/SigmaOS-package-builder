@@ -26,6 +26,6 @@ sigmaos-package-builder path
 
 ## See Also
 
-- [SigmaOS-pkg-mgr](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core)
-- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman)
-- [SigmaOS-apt](https://github.com/AaryanSinghChauhan09/SigmaOS-apt)
+- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core) — Package format core — name/version validation, dependency parsing, version-constraint matching
+- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) — Universal Pacman wrapper for SigmaOS. Delegates to the system's pacman while tracking installs in the SigmaOS solver DB. Supports install, remove, and search actions. Generates /etc/pacman.d/sigmaos.conf with core/extra mirrors if needed.
+- [SigmaOS-apt](https://github.com/AaryanSinghChauhan09/SigmaOS-apt) — SigmaOS package-management API for APT operations, package metadata, local package inspection, and classic plus deb822 source configuration parsing.
